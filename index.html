@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Home Page</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="index,follow">
+  <meta name="generator" content="GrapesJS Studio">
+  <meta name="description" content="Simple white home page with a replaceable logo and slogan."/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./style.css">
+  </head>
+  <body class="gjs-t-body body"><header id="i2hmd" class="header"><div id="izoag" class="header-container"><a href="./home-page.html" aria-label="Home" id="il5g8" class="group brand-link"><div id="if7ue" class="brand-logo-placeholder"><img src="https://cdn.grapesjs.com/workspaces/cmjixf5s61au112gr9gmia7hj/assets/4f4cee74-18b5-4178-9cfc-73a1df16c95a__malldta-logo.jpeg" alt="MALLDTA Logo" id="inixp" class="brand-logo-image"/></div><span id="i8h7v" class="group-hover:text-neutral-950 brand-name brand-blue">MALLDTA</span></a><section id="hsn-component" aria-label="Hamburger Side Nav"><!-- Trigger --><button type="button" id="hsn-trigger" aria-label="Open menu" aria-controls="hsn-drawer" aria-expanded="false"><img src="https://api.iconify.design/mdi:menu.svg?color=currentColor&amp;width=20&amp;height=20" alt="Open navigation" id="ihftf"/></button><!-- Overlay --><div id="hsn-overlay" tabindex="-1" aria-hidden="true"></div><!-- Drawer --><aside id="hsn-drawer" role="dialog" aria-modal="true" aria-label="Site navigation"><div id="hsn-header"><div id="hsn-title" class="gjs-t-h2"><img src="https://api.iconify.design/mdi:view-headline.svg?color=currentColor&amp;width=20&amp;height=20" alt="Menu icon"/>
+        Menu
+      </div><button type="button" id="hsn-close" aria-label="Close menu"><img src="https://api.iconify.design/mdi:close.svg?color=currentColor&amp;width=16&amp;height=16" alt="Close"/></button></div><nav id="hsn-nav" aria-label="Pages"><a href="./home-page.html" class="gjs-t-link"><img src="https://api.iconify.design/mdi:home-outline.svg?color=currentColor&amp;width=20&amp;height=20" alt="Home"/>
+        Home Page
+      </a><a href="./contact-us.html" class="gjs-t-link"><img src="https://api.iconify.design/mdi:email-outline.svg?color=currentColor&amp;width=20&amp;height=20" alt="Contact"/>
+        Contact Us
+      </a><a href="./about-us.html" class="gjs-t-link"><img src="https://api.iconify.design/mdi:information-outline.svg?color=currentColor&amp;width=20&amp;height=20" alt="About"/>
+        About Us
+      </a><a href="./news-letter.html" class="gjs-t-link"><img src="https://api.iconify.design/mdi:newspaper-variant-outline.svg?color=currentColor&amp;width=20&amp;height=20" alt="Newsletter"/>
+        News Letter
+      </a><a href="./private-newslettter.html" class="gjs-t-link"><img src="https://api.iconify.design/mdi:lock-outline.svg?color=currentColor&amp;width=20&amp;height=20" alt="Private Newsletter"/>
+        Private Newsletter
+      </a></nav><div id="hsn-footer">
+      Use the menu to quickly navigate across pages.
+    </div></aside><script>
+    (function(){
+      const trigger = document.getElementById('hsn-trigger');
+      const drawer = document.getElementById('hsn-drawer');
+      const overlay = document.getElementById('hsn-overlay');
+      const closeBtn = document.getElementById('hsn-close');
+      const firstLink = () => drawer.querySelector('#hsn-nav a');
+      let lastFocused = null;
+
+      function openMenu() {
+        lastFocused = document.activeElement;
+        drawer.classList.add('hsn-open');
+        overlay.classList.add('hsn-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        setTimeout(() => {
+          const link = firstLink();
+          if (link) link.focus();
+        }, 10);
+      }
+
+      function closeMenu() {
+        drawer.classList.remove('hsn-open');
+        overlay.classList.remove('hsn-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      function toggleMenu() {
+        if (drawer.classList.contains('hsn-open')) closeMenu(); else openMenu();
+      }
+
+      // Events
+      trigger.addEventListener('click', toggleMenu);
+      closeBtn.addEventListener('click', closeMenu);
+      overlay.addEventListener('click', closeMenu);
+
+      // Keyboard handling
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (drawer.classList.contains('hsn-open')) {
+            e.preventDefault();
+            closeMenu();
+          }
+        }
+      });
+
+      // Basic focus containment inside open drawer
+      drawer.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusable = drawer.querySelectorAll('a, button, [tabindex]:not([tabindex="-1"])');
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    })();
+  </script></section><nav aria-label="Primary" id="iegbo" class="primary-navigation"><a href="./home-page.html" class="nav-link link-blue">Home Page</a><a href="./contact-us.html" class="nav-link link-blue">Contact Us</a><a href="./about-us.html" class="nav-link link-blue">About Us</a><a href="./news-letter.html" class="nav-link link-blue">News Letter</a></nav></div></header><main><section class="hero-section"><div class="hero-container" id="i4c79"><div id="icp1p" class="hero-stack"><div id="isxy2" class="hero-logo-wrapper"><img src="https://cdn.grapesjs.com/workspaces/cmjixf5s61au112gr9gmia7hj/assets/4f4cee74-18b5-4178-9cfc-73a1df16c95a__malldta-logo.jpeg" alt="Your Logo Here" id="ib12n" class="hero-logo-image"/></div><h1 id="ibzzd" class="gjs-t-h1 hero-heading font-cool-display">MALLDTA</h1><p id="ipjf9" class="gjs-t-h2 hero-subheading">Your Success Starts Here </p><div class="hero-ctas"></div></div></div><div class="divider-container"><div class="divider-line"></div></div></section><section class="instruction-section"><div class="instruction-container"><div class="instruction-grid"><div class="card-upload"><div class="card-header"><img src="https://api.iconify.design/lucide-image.svg?color=%23000000" alt="" class="icon-image"/><h2 class="gjs-t-h2 card-title">Replace the Logo</h2></div><p class="card-text">Click the logo box in the hero and swap it with your own image. Aim for a transparent PNG or SVG for best results.</p><ul class="card-list"><li>Recommended size around 220x220px.</li><li>Keep background transparent if possible.</li><li>Set alt text to your brand name for accessibility.</li></ul></div><div class="card-edit-slogan"><div class="card-header"><img src="https://api.iconify.design/lucide-type.svg?color=%23000000" alt="" class="icon-text"/><h2 class="gjs-t-h2 card-title">Edit Your Slogan</h2></div><p class="card-text">Update the headline and subtext in the hero to reflect your brand promise. Keep it concise and benefit-focused.</p><ul class="card-list"><li>Headline: 3–6 impactful words.</li><li>Subtext: 1–2 short sentences explaining value.</li><li>Use action-oriented language.</li></ul></div></div></div></section><section class="gallery-section"><div class="gallery-container"><div class="gallery-header"><h2 class="gjs-t-h2 gallery-heading">Optional Visuals</h2><p class="gallery-subheading">Use clean, on-brand images. These can be removed if you prefer a minimal page.</p></div><div class="gallery-grid"><figure class="gallery-item"><img src="https://app.grapesjs.com/api/assets/random-image?query=%7Bminimal%20workspace%7D&amp;w=600&amp;h=420" alt="Clean workspace" class="gallery-image"/><figcaption class="gallery-caption">Minimal workspace</figcaption></figure><figure class="gallery-item"><img src="https://app.grapesjs.com/api/assets/random-image?query=%7Babstract%20shapes%7D&amp;w=600&amp;h=420" alt="Abstract shapes" class="gallery-image"/><figcaption class="gallery-caption">Abstract accents</figcaption></figure><figure class="gallery-item"><img src="https://app.grapesjs.com/api/assets/random-image?query=%7Bbrand%20pattern%7D&amp;w=600&amp;h=420" alt="Brand pattern" class="gallery-image"/><figcaption class="gallery-caption">Subtle brand pattern</figcaption></figure></div></div></section></main><footer class="footer"><div class="footer-container"><div class="footer-brand"><div class="footer-logo-wrapper"><img src="https://app.grapesjs.com/api/assets/random-image?query=%7Blogo%7D&amp;w=64&amp;h=64" alt="Brand Logo Small" class="footer-logo-image"/></div><span class="footer-brand-text">© <span>2025</span> Your Brand. All rights reserved.</span></div><div class="footer-links"><a href="mailto:hello@example.com" class="footer-link">Email</a><a href="#" class="footer-link">Privacy</a></div></div></footer></body>
+</html>
